@@ -45,6 +45,14 @@ trait TestData extends Generators {
   val testFormBundleId: String          =
     Random.between(100000000000L, 999999999999L).toString
 
+  val testDisaEnrolmentKey: String         = "HMRC-DISA-ORG"
+  val testAgentEnrolmentKey: String        = "HMRC-AS-AGENT"
+  val testZReferenceIdentifierKey: String  = "ZREF"
+  val testActivatedEnrolmentStatus: String = "Activated"
+  val testCredentialId: String             = "id"
+  val testProviderType: String             = "GovernmentGateway"
+  val testBearerToken: String              = "Bearer test-token"
+
   def emptyJourneyData: JourneyData = JourneyData(testGroupId, testString)
 
   val testIsaProductsAnswers: IsaProducts =
