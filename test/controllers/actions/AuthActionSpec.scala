@@ -19,9 +19,14 @@ package controllers.actions
 import base.SpecBase
 import config.FrontendAppConfig
 import controllers.routes
+import models.journeydata.JourneyData
 import org.mockito.ArgumentMatchers.{any => anyArg}
 import org.mockito.Mockito.*
+import play.api.Application
+import play.api.inject.bind
+import play.api.inject.guice.{GuiceApplicationBuilder, GuiceableModule}
 import play.api.mvc.*
+import repositories.SessionRepository
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.*
@@ -214,36 +219,46 @@ class AuthActionSpec extends SpecBase {
       }
     }
 
-    "the user has an unsupported affinity group (Individual)" - {
+    Seq(
+      "no enrolment"    -> Enrolments(Set.empty),
+      "agent enrolment" -> Enrolments(Set(Enrolment(testAgentEnrolmentKey))),
+      "DISA enrolment"  -> Enrolments(
+        Set(Enrolment(testDisaEnrolmentKey).withIdentifier(testZReferenceIdentifierKey, testZRef))
+      )
+    ).foreach { case (description, enrolments) =>
+      s"the user has Individual affinity with $description" - {
 
-      "must redirect the user to the unsupported affinity group page" in {
+        "must redirect the user to the unsupported affinity group page" in {
 
-        val application = applicationBuilder(journeyData = None).build()
+          val application = applicationBuilder(journeyData = None).build()
 
-        running(application) {
-          val bodyParsers = application.injector.instanceOf[BodyParsers.Default]
-          val appConfig   = application.injector.instanceOf[FrontendAppConfig]
+          running(application) {
+            val bodyParsers = application.injector.instanceOf[BodyParsers.Default]
+            val appConfig   = application.injector.instanceOf[FrontendAppConfig]
 
-          val authAction = authenticatedIdentifierAction(
-            successfulAuthConnector(
-              affinityGroup = Some(AffinityGroup.Individual),
-              groupId = Some("group-id-123")
-            ),
-            appConfig,
-            bodyParsers
-          )
+            val authAction = authenticatedIdentifierAction(
+              successfulAuthConnector(
+                affinityGroup = Some(AffinityGroup.Individual),
+                groupId = Some(testGroupId),
+                allEnrolments = enrolments
+              ),
+              appConfig,
+              bodyParsers
+            )
 
-          val controller = new Harness(authAction)
-          val result     = controller.onPageLoad()(FakeRequest())
+            val controller = new Harness(authAction)
+            val result     = controller.onPageLoad()(FakeRequest())
 
-          status(result) mustBe SEE_OTHER
-          redirectLocation(result) mustBe Some(
-            routes.UnsupportedAffinityGroupController
-              .onPageLoad(AffinityGroup.Individual.toString)
-              .url
-          )
+            status(result) mustBe SEE_OTHER
+            redirectLocation(result) mustBe Some(
+              routes.UnsupportedAffinityGroupController
+                .onPageLoad(AffinityGroup.Individual.toString)
+                .url
+            )
+          }
         }
       }
+
     }
 
     "the user has an unsupported credential role" - {
