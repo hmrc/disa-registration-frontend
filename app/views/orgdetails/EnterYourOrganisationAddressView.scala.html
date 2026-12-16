@@ -47,6 +47,14 @@
 
   @govukInput(
     InputViewModel(
+      field = form("addressLine3"),
+      label = LabelViewModel(messages("enterYourOrganisationAddress.addressLine3"))
+    )
+    .withWidth(Full)
+  )
+
+  @govukInput(
+    InputViewModel(
       field = form("townOrCity"),
       label = LabelViewModel(messages("enterYourOrganisationAddress.townOrCity"))
     )

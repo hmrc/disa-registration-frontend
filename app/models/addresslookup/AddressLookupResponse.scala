@@ -27,10 +27,10 @@ case class AddressLookupResponse(
     LookupAddress(
       addressLine1 = address.lines.headOption,
       addressLine2 = address.lines.lift(1),
-      addressLine3 = address.town,
+      addressLine3 = address.lines.lift(2),
       postCode = address.postcode,
       uprn = uprn.map(_.toString),
-      country = address.country.map(_.name)
+      town = address.town
     )
 }
 
@@ -42,21 +42,10 @@ object AddressLookupResponse {
 case class AddressLookupAddress(
   lines: Seq[String],
   town: Option[String],
-  postcode: Option[String],
-  country: Option[AddressLookupCountry]
+  postcode: Option[String]
 )
 
 object AddressLookupAddress {
   implicit val format: OFormat[AddressLookupAddress] =
     Json.format[AddressLookupAddress]
-}
-
-case class AddressLookupCountry(
-  code: String,
-  name: String
-)
-
-object AddressLookupCountry {
-  implicit val format: OFormat[AddressLookupCountry] =
-    Json.format[AddressLookupCountry]
 }

@@ -22,18 +22,11 @@ import utils.JsonFormatSpec
 
 class AddressLookupResponseJsonSpec extends JsonFormatSpec[AddressLookupResponse] {
 
-  private val country =
-    AddressLookupCountry(
-      code = "GB",
-      name = "United Kingdom"
-    )
-
   private val address =
     AddressLookupAddress(
       lines = Seq("1 Test Street", "Test Area"),
       town = Some("Test Town"),
-      postcode = Some("AA1 1AA"),
-      country = Some(country)
+      postcode = Some("AA1 1AA")
     )
 
   override val model: AddressLookupResponse =
@@ -50,15 +43,27 @@ class AddressLookupResponseJsonSpec extends JsonFormatSpec[AddressLookupResponse
           "Test Area"
         ),
         "town"     -> "Test Town",
-        "postcode" -> "AA1 1AA",
-        "country"  -> Json.obj(
-          "code" -> "GB",
-          "name" -> "United Kingdom"
-        )
+        "postcode" -> "AA1 1AA"
       ),
       "uprn"    -> 123456789L
     )
 
   override implicit val format: OFormat[AddressLookupResponse] =
     AddressLookupResponse.format
+
+  "AddressLookupResponse" - {
+    "must preserve the third address line and map town separately" in {
+      val result = AddressLookupResponse(
+        AddressLookupAddress(
+          lines = Seq("Line 1", "Line 2", "Line 3"),
+          town = Some("Town"),
+          postcode = Some("AA1 1AA")
+        ),
+        uprn = Some(123L)
+      ).toLookupAddress
+
+      result.addressLine3 mustBe Some("Line 3")
+      result.town mustBe Some("Town")
+    }
+  }
 }

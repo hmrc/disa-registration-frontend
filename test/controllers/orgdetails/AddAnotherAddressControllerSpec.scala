@@ -176,7 +176,7 @@ class AddAnotherAddressControllerSpec extends SpecBase {
     "must redirect when lookup succeeds and results are returned" in {
 
       when(mockAddressLookupService.lookup(any[String], any())(any()))
-        .thenReturn(Future.successful(Seq(mock[models.addresslookup.LookupAddress])))
+        .thenReturn(Future.successful(Seq(models.addresslookup.LookupAddress())))
 
       when(
         mockJourneyAnswersService.update(any(), any[String], any[String])(
@@ -244,7 +244,7 @@ class AddAnotherAddressControllerSpec extends SpecBase {
     "must return 500 when journey update fails" in {
 
       when(mockAddressLookupService.lookup(any[String], any())(any()))
-        .thenReturn(Future.successful(Seq(mock[models.addresslookup.LookupAddress])))
+        .thenReturn(Future.successful(Seq(models.addresslookup.LookupAddress())))
 
       when(mockJourneyAnswersService.update(any(), any[String], any[String])(any[Writes[OrganisationDetails]], any))
         .thenReturn(Future.failed(new Exception("DB failure")))
@@ -281,7 +281,7 @@ class AddAnotherAddressControllerSpec extends SpecBase {
 
       val enriched =
         baseAnswer.copy(
-          addresses = Seq(mock[models.addresslookup.LookupAddress])
+          addresses = Seq(models.addresslookup.LookupAddress())
         )
 
       val expectedSection =
@@ -290,7 +290,7 @@ class AddAnotherAddressControllerSpec extends SpecBase {
         )
 
       when(mockAddressLookupService.lookup(any[String], any())(any()))
-        .thenReturn(Future.successful(Seq(mock[models.addresslookup.LookupAddress])))
+        .thenReturn(Future.successful(Seq(models.addresslookup.LookupAddress())))
 
       when(
         mockJourneyAnswersService.update(

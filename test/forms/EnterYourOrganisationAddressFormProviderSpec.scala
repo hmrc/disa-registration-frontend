@@ -30,6 +30,7 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
     Map(
       "addressLine1" -> "10 Downing Street",
       "addressLine2" -> "Westminster",
+      "addressLine3" -> "Floor 1",
       "townOrCity"   -> "London",
       "postcode"     -> "SW1A 2AA"
     )
@@ -39,7 +40,7 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
     val fieldName   = "addressLine1"
     val requiredKey = "enterYourOrganisationAddress.error.addressLine1.required"
     val lengthKey   = "enterYourOrganisationAddress.error.addressLine1.length"
-    val maxLength   = 255
+    val maxLength   = 35
 
     behave like fieldThatBindsValidData(
       form,
@@ -65,7 +66,7 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
 
     val fieldName = "addressLine2"
     val lengthKey = "enterYourOrganisationAddress.error.addressLine2.length"
-    val maxLength = 255
+    val maxLength = 35
 
     behave like fieldThatBindsValidData(
       form,
@@ -92,6 +93,26 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
 
       result.errors mustBe empty
       result.value.value.addressLine2 mustBe None
+    }
+  }
+
+  ".addressLine3" - {
+    val fieldName = "addressLine3"
+    val lengthKey = "enterYourOrganisationAddress.error.addressLine3.length"
+
+    "must accept 35 characters after trimming and remain optional" in {
+      val line = "a" * 35
+
+      form.bind(validData.updated(fieldName, s" $line ")).value.value.addressLine3 mustBe Some(line)
+      form.bind(validData - fieldName).value.value.addressLine3 mustBe None
+    }
+
+    "must reject 36 characters" in {
+      form.bind(validData.updated(fieldName, "a" * 36)).errors must contain only FormError(
+        fieldName,
+        lengthKey,
+        Seq(35)
+      )
     }
   }
 
@@ -118,14 +139,14 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
       val result = form.bind(validData - fieldName)
 
       result.errors mustBe empty
-      result.value.value.addressLine3 mustBe None
+      result.value.value.town mustBe None
     }
 
     "must bind when empty" in {
       val result = form.bind(validData.updated(fieldName, ""))
 
       result.errors mustBe empty
-      result.value.value.addressLine3 mustBe None
+      result.value.value.town mustBe None
     }
   }
 
@@ -180,8 +201,9 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
     result.value.value mustBe CorrespondenceAddress(
       addressLine1 = Some("10 Downing Street"),
       addressLine2 = Some("Westminster"),
-      addressLine3 = Some("London"),
-      postCode = Some("SW1A 2AA")
+      addressLine3 = Some("Floor 1"),
+      postCode = Some("SW1A 2AA"),
+      town = Some("London")
     )
   }
 
@@ -191,6 +213,7 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
         Map(
           "addressLine1" -> "  10 Downing Street  ",
           "addressLine2" -> "  Westminster  ",
+          "addressLine3" -> "  Floor 1  ",
           "townOrCity"   -> "  London  ",
           "postcode"     -> "  SW1A 2AA  "
         )
@@ -199,8 +222,9 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
     result.value.value mustBe CorrespondenceAddress(
       addressLine1 = Some("10 Downing Street"),
       addressLine2 = Some("Westminster"),
-      addressLine3 = Some("London"),
-      postCode = Some("SW1A 2AA")
+      addressLine3 = Some("Floor 1"),
+      postCode = Some("SW1A 2AA"),
+      town = Some("London")
     )
   }
 }

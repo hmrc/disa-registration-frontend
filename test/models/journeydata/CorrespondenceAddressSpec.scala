@@ -36,12 +36,14 @@ class CorrespondenceAddressSpec extends AnyFreeSpec with Matchers with ScalaChec
         line3    <- Gen.alphaStr.suchThat(_.nonEmpty)
         postCode <- Gen.alphaStr.suchThat(_.nonEmpty)
         uprn     <- Gen.alphaNumStr.suchThat(_.nonEmpty)
+        town     <- Gen.alphaStr.suchThat(_.nonEmpty)
       } yield CorrespondenceAddress(
-        Some(line1),
-        Some(line2),
-        Some(line3),
-        Some(postCode),
-        Some(uprn)
+        addressLine1 = Some(line1),
+        addressLine2 = Some(line2),
+        addressLine3 = Some(line3),
+        postCode = Some(postCode),
+        uprn = Some(uprn),
+        town = Some(town)
       )
 
       forAll(gen) { address =>
@@ -81,6 +83,29 @@ class CorrespondenceAddressSpec extends AnyFreeSpec with Matchers with ScalaChec
         addressLine1 = Some("Line 1"),
         postCode = Some("AB1 2CD")
       )
+    }
+
+    "must preserve a legacy addressLine3" in {
+      val json = Json.obj(
+        "addressLine1" -> "Line 1",
+        "addressLine3" -> "Old Town",
+        "postCode"     -> "AB1 2CD"
+      )
+
+      val address = json.as[CorrespondenceAddress]
+      address.addressLine3 mustBe Some("Old Town")
+      address.town mustBe None
+    }
+
+    "must preserve addressLine3 and town" in {
+      val address = CorrespondenceAddress(
+        addressLine1 = Some("Line 1"),
+        addressLine3 = Some("Line 3")
+      )
+
+      val json = Json.toJson(address)
+      (json \ "addressVersion").toOption mustBe None
+      json.as[CorrespondenceAddress].addressLine3 mustBe Some("Line 3")
     }
 
     "must retain the UPRN when converting a lookup result" in {

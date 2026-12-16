@@ -77,6 +77,7 @@ class ChooseAddressViewModel @Inject() (
       address.addressLine1,
       address.addressLine2,
       address.addressLine3,
+      address.town,
       address.postCode
-    ).flatten.mkString(", ")
+    ).flatten.filter(_.trim.nonEmpty).mkString(", ")
 }

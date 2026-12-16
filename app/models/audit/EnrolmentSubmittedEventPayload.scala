@@ -98,19 +98,35 @@ final case class CorrespondenceAddressDetail(
   addressLine1: Option[String],
   addressLine2: Option[String],
   addressLine3: Option[String],
+  addressLine4: Option[String],
   postCode: Option[String]
 )
 
 object CorrespondenceAddressDetail {
 
-  def from(address: CorrespondenceAddress): CorrespondenceAddressDetail =
+  def from(address: CorrespondenceAddress): CorrespondenceAddressDetail = {
+    val addressLines           = Seq(
+      address.addressLine1.filter(_.trim.nonEmpty),
+      address.addressLine2.filter(_.trim.nonEmpty),
+      address.addressLine3.filter(_.trim.nonEmpty),
+      None
+    )
+    val town                   = address.town.filter(_.trim.nonEmpty)
+    val normalisedAddressLines =
+      town.fold(addressLines) { townName =>
+        val firstEmptyLineIndex = (1 to 3).find(index => addressLines(index).isEmpty).getOrElse(3)
+        addressLines.updated(firstEmptyLineIndex, Some(townName))
+      }
+
     CorrespondenceAddressDetail(
       UPRN = address.uprn,
-      addressLine1 = address.addressLine1,
-      addressLine2 = address.addressLine2,
-      addressLine3 = address.addressLine3,
+      addressLine1 = normalisedAddressLines(0),
+      addressLine2 = normalisedAddressLines(1),
+      addressLine3 = normalisedAddressLines(2),
+      addressLine4 = normalisedAddressLines(3),
       postCode = address.postCode
     )
+  }
 
   implicit val writes: OWrites[CorrespondenceAddressDetail] = Json.writes[CorrespondenceAddressDetail]
 }

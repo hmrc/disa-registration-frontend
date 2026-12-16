@@ -444,7 +444,9 @@ object SubmissionCyaViewModel {
   }
 
   private def addressLines(address: CorrespondenceAddress): Option[Seq[String]] = {
-    val lines = Seq(address.addressLine1, address.addressLine2, address.addressLine3, address.postCode).flatten
+    val lines =
+      Seq(address.addressLine1, address.addressLine2, address.addressLine3, address.town, address.postCode).flatten
+        .filter(_.trim.nonEmpty)
     Option.when(lines.nonEmpty)(lines)
   }
 }

@@ -65,10 +65,10 @@ class AddressLookupConnectorISpec extends BaseIntegrationSpec {
         LookupAddress(
           addressLine1 = Some("1 Test Street"),
           addressLine2 = Some("Test Area"),
-          addressLine3 = Some("Test Town"),
+          addressLine3 = None,
           postCode = Some(testPostcode),
           uprn = Some("123456789"),
-          country = Some("United Kingdom")
+          town = Some("Test Town")
         )
       )
     }

@@ -154,9 +154,9 @@ class RegisteredAddressCorrespondenceControllerSpec extends SpecBase with Mockit
           CorrespondenceAddress(
             addressLine1 = testRegisteredAddress.addressLine1,
             addressLine2 = testRegisteredAddress.addressLine2,
-            addressLine3 = testRegisteredAddress.addressLine3,
             postCode = testRegisteredAddress.postCode,
-            uprn = Some(uprn)
+            uprn = Some(uprn),
+            town = testRegisteredAddress.addressLine3
           )
         )
       )

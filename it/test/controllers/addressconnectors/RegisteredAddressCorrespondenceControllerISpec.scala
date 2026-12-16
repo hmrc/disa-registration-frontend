@@ -17,7 +17,6 @@
 package controllers.addressconnectors
 
 import models.YesNoAnswer.Yes
-import models.journeydata.CorrespondenceAddress
 import org.jsoup.Jsoup
 import play.api.http.Status.*
 import play.api.test.FakeRequest

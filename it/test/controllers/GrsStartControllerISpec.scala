@@ -18,8 +18,6 @@ package controllers
 
 import org.mongodb.scala.*
 import org.scalatest.concurrent.ScalaFutures
-import play.api.Application
-import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import repositories.BusinessVerificationLockoutRepository
@@ -32,11 +30,6 @@ class GrsStartControllerISpec extends BaseIntegrationSpec with ScalaFutures {
   private val controllerEndpoint = s"$registrationFrontendRoutePrefix/start"
   private val getJourneyDataUrl  = s"/disa-registration/store/$testGroupId"
   private val grsStartUrl        = "/incorporated-entity-identification/api/limited-company-journey"
-
-  override lazy val app: Application =
-    new GuiceApplicationBuilder()
-      .configure(config)
-      .build()
 
   private lazy val lockoutRepo =
     app.injector.instanceOf[BusinessVerificationLockoutRepository]

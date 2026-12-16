@@ -8,6 +8,7 @@ lazy val appName: String = "disa-registration-frontend"
 
 ThisBuild / majorVersion := 0
 ThisBuild / scalaVersion := "3.3.5"
+ThisBuild / scalacOptions += "-Wconf:msg=Flag.*repeatedly:s"
 
 lazy val microservice = (project in file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin)
@@ -49,6 +50,8 @@ lazy val microservice = (project in file("."))
 
 lazy val testSettings: Seq[Def.Setting[?]] = Seq(
   fork := true,
+  javaOptions += "-Dlogger.resource=logback-test.xml",
+  classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.Flat,
   unmanagedSourceDirectories += baseDirectory.value / "test-utils"
 )
 

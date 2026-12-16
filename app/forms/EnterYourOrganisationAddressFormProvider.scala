@@ -24,15 +24,22 @@ import models.journeydata.CorrespondenceAddress
 
 class EnterYourOrganisationAddressFormProvider @Inject() extends Mappings {
 
+  private val addressLineMaxLength = 35
+
   def apply(): Form[CorrespondenceAddress] = Form(
     mapping(
       "addressLine1" -> text("enterYourOrganisationAddress.error.addressLine1.required")
         .transform(_.trim, identity)
-        .verifying(maxLength(255, "enterYourOrganisationAddress.error.addressLine1.length")),
+        .verifying(maxLength(addressLineMaxLength, "enterYourOrganisationAddress.error.addressLine1.length")),
       "addressLine2" -> optional(
         text()
           .transform(_.trim, identity)
-          .verifying(maxLength(255, "enterYourOrganisationAddress.error.addressLine2.length"))
+          .verifying(maxLength(addressLineMaxLength, "enterYourOrganisationAddress.error.addressLine2.length"))
+      ),
+      "addressLine3" -> optional(
+        text()
+          .transform(_.trim, identity)
+          .verifying(maxLength(addressLineMaxLength, "enterYourOrganisationAddress.error.addressLine3.length"))
       ),
       "townOrCity"   -> optional(
         text()
@@ -47,12 +54,13 @@ class EnterYourOrganisationAddressFormProvider @Inject() extends Mappings {
           "enterYourOrganisationAddress.error.postcode.invalid",
           AddAnotherAddressFormProvider.isValidPostcode
         )
-    ) { case (addressLine1, addressLine2, townOrCity, postcode) =>
+    ) { case (addressLine1, addressLine2, addressLine3, townOrCity, postcode) =>
       CorrespondenceAddress(
         addressLine1 = Some(addressLine1),
         addressLine2 = addressLine2,
-        addressLine3 = townOrCity,
-        postCode = Some(postcode)
+        addressLine3 = addressLine3,
+        postCode = Some(postcode),
+        town = townOrCity
       )
     } { address =>
       Some(
@@ -60,6 +68,7 @@ class EnterYourOrganisationAddressFormProvider @Inject() extends Mappings {
           address.addressLine1.getOrElse(""),
           address.addressLine2,
           address.addressLine3,
+          address.town,
           address.postCode.getOrElse("")
         )
       )

@@ -25,10 +25,11 @@ case class CorrespondenceAddress(
   addressLine2: Option[String] = None,
   addressLine3: Option[String] = None,
   postCode: Option[String] = None,
-  uprn: Option[String] = None
+  uprn: Option[String] = None,
+  town: Option[String] = None
 ) extends Address {
   def isPopulated: Boolean =
-    List(addressLine1, addressLine3, postCode).exists(_.isDefined)
+    List(addressLine1, addressLine2, addressLine3, town, postCode).exists(_.exists(_.trim.nonEmpty))
 }
 
 object CorrespondenceAddress {
@@ -41,7 +42,8 @@ object CorrespondenceAddress {
       addressLine2 = address.addressLine2,
       addressLine3 = address.addressLine3,
       postCode = address.postCode,
-      uprn = address.uprn
+      uprn = address.uprn,
+      town = address.town
     )
 
   def fromSelectedAddress(
