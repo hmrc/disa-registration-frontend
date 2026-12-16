@@ -37,7 +37,7 @@ class AddAnotherAddressFormProvider @Inject() extends Mappings {
             )
             .verifying(
               "AddAnotherAddress.postcode.error.tooLong",
-              _.length <= 8
+              _.length <= AddAnotherAddressFormProvider.postcodeMaxLength
             )
             .verifying(
               "AddAnotherAddress.postcode.error.invalid",
@@ -70,6 +70,8 @@ class AddAnotherAddressFormProvider @Inject() extends Mappings {
 object AddAnotherAddressFormProvider {
 
   import java.util.regex.Pattern
+
+  private[forms] val postcodeMaxLength = 10
 
   private val outcodePattern =
     Pattern.compile("^GIR|[A-Z]{1,2}[0-9][0-9A-Z]?$")

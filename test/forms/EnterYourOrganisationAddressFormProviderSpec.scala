@@ -120,7 +120,7 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
 
     val fieldName = "townOrCity"
     val lengthKey = "enterYourOrganisationAddress.error.townOrCity.length"
-    val maxLength = 255
+    val maxLength = 35
 
     behave like fieldThatBindsValidData(
       form,
@@ -158,12 +158,12 @@ class EnterYourOrganisationAddressFormProviderSpec extends StringFieldBehaviours
     val tooLongKey  = "enterYourOrganisationAddress.error.postcode.tooLong"
     val invalidKey  = "enterYourOrganisationAddress.error.postcode.invalid"
     val minLength   = 5
-    val maxLength   = 8
+    val maxLength   = 10
 
     behave like fieldThatBindsValidData(
       form,
       fieldName,
-      Gen.oneOf("SW1A 2AA", "B1 1AA", "BB11BB", "W1A 1HQ")
+      Gen.oneOf("SW1A 2AA", "B1 1AA", "BB11BB", "W1A 1HQ", " SW1A   2AA ")
     )
 
     behave like mandatoryField(

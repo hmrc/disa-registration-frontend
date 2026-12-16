@@ -25,6 +25,7 @@ import models.journeydata.CorrespondenceAddress
 class EnterYourOrganisationAddressFormProvider @Inject() extends Mappings {
 
   private val addressLineMaxLength = 35
+  private val postcodeMinLength    = 5
 
   def apply(): Form[CorrespondenceAddress] = Form(
     mapping(
@@ -44,12 +45,17 @@ class EnterYourOrganisationAddressFormProvider @Inject() extends Mappings {
       "townOrCity"   -> optional(
         text()
           .transform(_.trim, identity)
-          .verifying(maxLength(255, "enterYourOrganisationAddress.error.townOrCity.length"))
+          .verifying(maxLength(addressLineMaxLength, "enterYourOrganisationAddress.error.townOrCity.length"))
       ),
       "postcode"     -> text("enterYourOrganisationAddress.error.postcode.required")
         .transform(_.trim, identity)
-        .verifying(minLength(5, "enterYourOrganisationAddress.error.postcode.tooShort"))
-        .verifying(maxLength(8, "enterYourOrganisationAddress.error.postcode.tooLong"))
+        .verifying(minLength(postcodeMinLength, "enterYourOrganisationAddress.error.postcode.tooShort"))
+        .verifying(
+          maxLength(
+            AddAnotherAddressFormProvider.postcodeMaxLength,
+            "enterYourOrganisationAddress.error.postcode.tooLong"
+          )
+        )
         .verifying(
           "enterYourOrganisationAddress.error.postcode.invalid",
           AddAnotherAddressFormProvider.isValidPostcode
