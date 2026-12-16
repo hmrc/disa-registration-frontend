@@ -28,7 +28,7 @@ class LookupAddressSpec extends AnyFreeSpec with Matchers {
       val legacy = Json.obj(
         "addressLine1" -> "Line 1",
         "addressLine3" -> "Old Town",
-        "postCode" -> "AA1 1AA"
+        "postCode"     -> "AA1 1AA"
       )
 
       val address = legacy.as[LookupAddress]
@@ -38,7 +38,7 @@ class LookupAddressSpec extends AnyFreeSpec with Matchers {
 
     "preserve a genuine third line and town" in {
       val address = LookupAddress(addressLine3 = Some("Line 3"), town = Some("Town"))
-      val json = Json.toJson(address)
+      val json    = Json.toJson(address)
 
       (json \ "addressVersion").toOption mustBe None
       json.as[LookupAddress].addressLine3 mustBe Some("Line 3")
