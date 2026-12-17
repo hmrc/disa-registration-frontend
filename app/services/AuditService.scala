@@ -118,16 +118,21 @@ class AuditService @Inject() (
       EventData.credentialRole.toString         -> credentialRole.toString,
       EventData.submissionStatus.toString       -> status.toString,
       EventData.groupId.toString                -> journeyData.groupId,
-      EventData.groupName.toString              -> journeyData.businessVerification.flatMap(_.companyName).getOrElse("unknown"),
-      EventData.numberLiaisonOfficers.toString  -> journeyData.liaisonOfficers.fold(0)(_.liaisonOfficers.size),
-      EventData.numberSignatories.toString      -> journeyData.signatories.fold(0)(_.signatories.size)
+      EventData.groupName.toString              -> journeyData.businessVerification.flatMap(_.companyName).getOrElse("unknown")
     )
 
     val auditData: JsObject =
       failureReason match {
         case Some(reason) => baseData ++ Json.obj(EventData.failureReason.toString -> reason)
         case None         =>
-          baseData ++ Json.obj(
+          val maybeLiaisonOfficerAndSignatoryCountsWhenSuccess =
+            if (status == SubmissionResult.Success) {
+              liaisonOfficerAndSignatoryCounts(journeyData)
+            } else {
+              Json.obj()
+            }
+
+          baseData ++ maybeLiaisonOfficerAndSignatoryCountsWhenSuccess ++ Json.obj(
             EventData.payload.toString -> EnrolmentSubmittedEventPayload.fromJourneyData(journeyData)
           )
       }
@@ -135,6 +140,12 @@ class AuditService @Inject() (
     val event = createAuditEvent(EnrolmentSubmitted, auditData)
     connector.sendExtendedEvent(event).map(logResponse(_, EnrolmentSubmitted.toString))
   }
+
+  private def liaisonOfficerAndSignatoryCounts(journeyData: JourneyData): JsObject =
+    Json.obj(
+      EventData.numberLiaisonOfficers.toString -> journeyData.liaisonOfficers.fold(0)(_.liaisonOfficers.size),
+      EventData.numberSignatories.toString     -> journeyData.signatories.fold(0)(_.signatories.size)
+    )
 
   private def createAuditEvent(audit: Audit, auditData: JsValue)(implicit hc: HeaderCarrier): ExtendedDataEvent =
     ExtendedDataEvent(

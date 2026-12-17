@@ -196,6 +196,27 @@ class AuditServiceSpec extends SpecBase {
       (detail \ EventData.payload.toString).toOption mustEqual None
     }
 
+    "must omit officer and signatory counts when submission fails with a reason" in {
+      when(mockAppConfig.appName).thenReturn("disa-registration-frontend")
+      stubAuditResult(Success)
+
+      service
+        .auditEnrolmentSubmission(
+          status = SubmissionResult.Failure,
+          credentials = credentials,
+          credentialRole = credentialRole,
+          journeyData = testJourneyData,
+          failureReason = Some(s"ETMP returned $SERVICE_UNAVAILABLE")
+        )
+        .futureValue mustEqual ()
+
+      val event  = captureEvent()
+      val detail = event.detail.as[JsObject]
+
+      (detail \ EventData.numberLiaisonOfficers.toString).toOption mustEqual None
+      (detail \ EventData.numberSignatories.toString).toOption mustEqual None
+    }
+
     "must not include failureReason when status is Failure but no reason is provided" in {
 
       when(mockAppConfig.appName).thenReturn("disa-registration-frontend")
@@ -217,6 +238,8 @@ class AuditServiceSpec extends SpecBase {
       val detail = event.detail.as[JsObject]
 
       (detail \ EventData.failureReason.toString).toOption mustEqual None
+      (detail \ EventData.numberLiaisonOfficers.toString).toOption mustEqual None
+      (detail \ EventData.numberSignatories.toString).toOption mustEqual None
     }
 
     "must complete successfully even when auditing is Disabled" in {
