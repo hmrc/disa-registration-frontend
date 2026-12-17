@@ -87,7 +87,8 @@ class ThirdPartyOrgDetailsFormProviderSpec extends StringFieldBehaviours {
       form,
       frnField,
       minLength = 6,
-      lengthError = FormError(frnField, frnLengthKey, Seq(6))
+      lengthError = FormError(frnField, frnLengthKey, Seq(6)),
+      charType = Gen.numChar
     )
 
     behave like fieldWithMaxLength(
