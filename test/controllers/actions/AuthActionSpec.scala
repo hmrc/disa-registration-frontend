@@ -19,14 +19,9 @@ package controllers.actions
 import base.SpecBase
 import config.FrontendAppConfig
 import controllers.routes
-import models.journeydata.JourneyData
 import org.mockito.ArgumentMatchers.{any => anyArg}
 import org.mockito.Mockito.*
-import play.api.Application
-import play.api.inject.bind
-import play.api.inject.guice.{GuiceApplicationBuilder, GuiceableModule}
 import play.api.mvc.*
-import repositories.SessionRepository
 import play.api.test.FakeRequest
 import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.*

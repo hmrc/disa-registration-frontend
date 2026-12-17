@@ -53,8 +53,8 @@ class EnterYourOrganisationAddressControllerSpec extends SpecBase {
     CorrespondenceAddress(
       addressLine1 = Some("10 Downing Street"),
       addressLine2 = Some("Westminster"),
-      addressLine3 = Some("London"),
-      postCode = Some("SW1A 2AA")
+      postCode = Some("SW1A 2AA"),
+      town = Some("London")
     )
 
   private val addAnotherAddress =

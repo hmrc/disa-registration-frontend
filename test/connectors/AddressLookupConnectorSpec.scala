@@ -33,8 +33,6 @@ class AddressLookupConnectorSpec extends SpecBase {
 
   private val testPostcode     = "BB00 0BB"
   private val testFilter       = "Test"
-  private val testCountryCode  = "GB"
-  private val testCountryName  = "United Kingdom"
   private val testAddressLine1 = "1 Test Street"
   private val testAddressLine2 = "Test Area"
   private val testTown         = "Testtown"
@@ -75,13 +73,7 @@ class AddressLookupConnectorSpec extends SpecBase {
               address = AddressLookupAddress(
                 lines = Seq(testAddressLine1, testAddressLine2),
                 town = Some(testTown),
-                postcode = Some(testPostcode),
-                country = Some(
-                  AddressLookupCountry(
-                    code = testCountryCode,
-                    name = testCountryName
-                  )
-                )
+                postcode = Some(testPostcode)
               ),
               uprn = Some(123)
             )
@@ -92,10 +84,10 @@ class AddressLookupConnectorSpec extends SpecBase {
             LookupAddress(
               addressLine1 = Some(testAddressLine1),
               addressLine2 = Some(testAddressLine2),
-              addressLine3 = Some(testTown),
+              addressLine3 = None,
               postCode = Some(testPostcode),
               uprn = Some("123"),
-              country = Some(testCountryName)
+              town = Some(testTown)
             )
           )
 
@@ -117,13 +109,7 @@ class AddressLookupConnectorSpec extends SpecBase {
               address = AddressLookupAddress(
                 lines = Seq("Test Street"),
                 town = None,
-                postcode = Some(testPostcode),
-                country = Some(
-                  AddressLookupCountry(
-                    code = testCountryCode,
-                    name = testCountryName
-                  )
-                )
+                postcode = Some(testPostcode)
               ),
               uprn = Some(200)
             )

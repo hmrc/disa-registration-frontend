@@ -126,6 +126,41 @@ class EnrolmentSubmittedEventPayloadSpec extends AnyFreeSpec with Matchers {
   private def payloadJson(journeyData: JourneyData): JsObject =
     Json.toJsObject(EnrolmentSubmittedEventPayload.fromJourneyData(journeyData))
 
+  "CorrespondenceAddressDetail" - {
+    "place townOrCity in the first empty CIP address line without replacing populated lines" in {
+      val line2Empty = CorrespondenceAddressDetail.from(
+        CorrespondenceAddress(
+          addressLine1 = Some("line 1"),
+          addressLine2 = Some(" "),
+          addressLine3 = Some("line 3"),
+          town = Some("town")
+        )
+      )
+      val line3Empty = CorrespondenceAddressDetail.from(
+        CorrespondenceAddress(
+          addressLine1 = Some("line 1"),
+          addressLine2 = Some("line 2"),
+          addressLine3 = Some(""),
+          town = Some("town")
+        )
+      )
+      val line4      = CorrespondenceAddressDetail.from(
+        CorrespondenceAddress(
+          addressLine1 = Some("line 1"),
+          addressLine2 = Some("line 2"),
+          addressLine3 = Some("line 3"),
+          town = Some("town")
+        )
+      )
+
+      line2Empty.addressLine2 mustBe Some("town")
+      line2Empty.addressLine3 mustBe Some("line 3")
+      line3Empty.addressLine3 mustBe Some("town")
+      line4.addressLine3 mustBe Some("line 3")
+      line4.addressLine4 mustBe Some("town")
+    }
+  }
+
   "EnrolmentSubmittedEventPayload" - {
 
     "must write every section of a completed journey in the audit format" in {

@@ -62,10 +62,16 @@ class AddAnotherAddressFormProviderSpec extends StringFieldBehaviours {
     "must fail when postcode is too long" in {
 
       val result = form.bind(
-        Map("postcode" -> "AAAAAAAAAAA")
+        Map("postcode" -> "SW1A    1AA")
       )
 
-      result.errors.exists(_.message == "AddAnotherAddress.postcode.error.tooLong") shouldBe true
+      result.errors should contain only FormError("postcode", "AddAnotherAddress.postcode.error.tooLong")
+    }
+
+    "must bind a valid postcode of 10 characters after trimming" in {
+      val result = form.bind(Map("postcode" -> " SW1A   1AA "))
+
+      result.value.value.postcode shouldBe "SW1A   1AA"
     }
 
     "must fail when postcode is invalid format" in {

@@ -144,8 +144,8 @@ class RegisteredAddressCorrespondenceController @Inject() (
       CorrespondenceAddress(
         addressLine1 = registeredAddress.addressLine1,
         addressLine2 = registeredAddress.addressLine2,
-        addressLine3 = registeredAddress.addressLine3,
-        postCode = registeredAddress.postCode
+        postCode = registeredAddress.postCode,
+        town = registeredAddress.addressLine3
       )
 
     val base                  = existing.getOrElse(OrganisationDetails())

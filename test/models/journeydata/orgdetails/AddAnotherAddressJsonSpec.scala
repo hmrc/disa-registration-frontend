@@ -26,7 +26,7 @@ class AddAnotherAddressJsonSpec extends JsonFormatSpec[AddAnotherAddress] {
     LookupAddress(
       addressLine1 = Some("1 Test Street"),
       addressLine2 = Some("Line 2"),
-      addressLine3 = Some("Town"),
+      town = Some("Town"),
       postCode = Some("AA1 1AA"),
       uprn = Some("123456789")
     )
@@ -49,7 +49,7 @@ class AddAnotherAddressJsonSpec extends JsonFormatSpec[AddAnotherAddress] {
         Json.obj(
           "addressLine1" -> "1 Test Street",
           "addressLine2" -> "Line 2",
-          "addressLine3" -> "Town",
+          "town"         -> "Town",
           "postCode"     -> "AA1 1AA",
           "uprn"         -> "123456789"
         )

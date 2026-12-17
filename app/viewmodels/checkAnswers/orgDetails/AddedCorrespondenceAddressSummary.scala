@@ -36,6 +36,7 @@ object AddedCorrespondenceAddressSummary {
         address.addressLine1,
         address.addressLine2,
         address.addressLine3,
+        address.town,
         address.postCode
       ).flatten
         .filter(_.nonEmpty)
