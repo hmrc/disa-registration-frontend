@@ -168,21 +168,21 @@ class EnrolmentSubmittedEventPayloadSpec extends AnyFreeSpec with Matchers {
         "subscriptionId"            -> "XMADP0000000208",
         "groupType"                 -> "limitedCompany",
         "isaManagerProviderDetails" -> Json.obj(
-          "existingManager"           -> "Yes",
-          "zReference"                -> "Z1234",
-          "tradingUsingDifferentName" -> "Yes",
-          "tradingName"               -> "Gotts Bank",
-          "fcaNumber"                 -> "1234567",
-          "useRegisteredAddress"      -> "No",
-          "correspondenceAddress"     -> Json.obj(
+          "existingManager"             -> "Yes",
+          "zReference"                  -> "Z1234",
+          "tradingUsingDifferentName"   -> "Yes",
+          "tradingName"                 -> "Gotts Bank",
+          "fcaNumber"                   -> "1234567",
+          "useRegisteredAddress"        -> "No",
+          "correspondenceAddress"       -> Json.obj(
             "UPRN"         -> "10034781602",
             "addressLine1" -> "72 Diagon Alley",
             "addressLine2" -> "London",
             "postCode"     -> "SE23 6FH"
           ),
-          "orgTelephoneNumber"        -> "07886816816"
+          "organisationTelephoneNumber" -> "07886816816"
         ),
-        "orgEmailAddress"           -> "im@tsbbank.com",
+        "organisationEmailAddress"  -> "im@tsbbank.com",
         "liaisonOfficers"           -> Json.arr(
           Json.obj(
             "name"                    -> "John Doe",
@@ -206,7 +206,7 @@ class EnrolmentSubmittedEventPayloadSpec extends AnyFreeSpec with Matchers {
                 Json.obj("nameOfPlatform" -> "platform1", "platformFcaNumber" -> 1234567)
               ),
               "crowdfundedDebentures"              -> true,
-              "ltafRedemption"                     -> true
+              "longtermAssetFundingRedemption"     -> true
             )
           )
         ),
@@ -278,10 +278,10 @@ class EnrolmentSubmittedEventPayloadSpec extends AnyFreeSpec with Matchers {
       )
 
       (payloadJson(journeyData) \ "isaProducts" \ "innovativeFinanceISADetails" \ 0).as[JsObject] mustBe Json.obj(
-        "loans36HPermissions"         -> false,
-        "loansPlatform36HPermissions" -> false,
-        "crowdfundedDebentures"       -> true,
-        "ltafRedemption"              -> false
+        "loans36HPermissions"            -> false,
+        "loansPlatform36HPermissions"    -> false,
+        "crowdfundedDebentures"          -> true,
+        "longtermAssetFundingRedemption" -> false
       )
     }
 

@@ -29,7 +29,7 @@ final case class EnrolmentSubmittedEventPayload(
   subscriptionId: Option[String],
   groupType: Option[String],
   isaManagerProviderDetails: Option[IsaManagerProviderDetails],
-  orgEmailAddress: Option[String],
+  organisationEmailAddress: Option[String],
   liaisonOfficers: Option[Seq[LiaisonOfficerDetail]],
   signatories: Option[Seq[SignatoryDetail]],
   isaProducts: Option[IsaProductsDetail],
@@ -44,7 +44,7 @@ object EnrolmentSubmittedEventPayload {
       subscriptionId = journeyData.formBundleId,
       groupType = journeyData.businessVerification.flatMap(_.companyType).map(_.toString),
       isaManagerProviderDetails = journeyData.organisationDetails.map(IsaManagerProviderDetails.from),
-      orgEmailAddress = journeyData.organisationEmail.flatMap(_.organisationEmail),
+      organisationEmailAddress = journeyData.organisationEmail.flatMap(_.organisationEmail),
       liaisonOfficers = journeyData.liaisonOfficers.map(_.liaisonOfficers.map(LiaisonOfficerDetail.from)),
       signatories = journeyData.signatories.map(_.signatories.map(SignatoryDetail.from)),
       isaProducts = journeyData.isaProducts.map(IsaProductsDetail.from),
@@ -72,7 +72,7 @@ final case class IsaManagerProviderDetails(
   fcaNumber: Option[String],
   useRegisteredAddress: Option[String],
   correspondenceAddress: Option[CorrespondenceAddressDetail],
-  orgTelephoneNumber: Option[String]
+  organisationTelephoneNumber: Option[String]
 )
 
 object IsaManagerProviderDetails {
@@ -87,7 +87,7 @@ object IsaManagerProviderDetails {
       fcaNumber = details.fcaNumber,
       useRegisteredAddress = details.registeredAddressCorrespondence.map(yesNo),
       correspondenceAddress = details.correspondenceAddress.map(CorrespondenceAddressDetail.from),
-      orgTelephoneNumber = details.orgTelephoneNumber
+      organisationTelephoneNumber = details.orgTelephoneNumber
     )
 
   implicit val writes: OWrites[IsaManagerProviderDetails] = Json.writes[IsaManagerProviderDetails]
@@ -204,7 +204,7 @@ final case class InnovativeFinanceIsaDetail(
   loansPlatform36HPermissions: Boolean,
   loansPlatform36HPermissionsDetails: Option[Seq[PlatformDetail]],
   crowdfundedDebentures: Boolean,
-  ltafRedemption: Boolean
+  longtermAssetFundingRedemption: Boolean
 )
 
 object InnovativeFinanceIsaDetail {
@@ -225,7 +225,7 @@ object InnovativeFinanceIsaDetail {
         )
       ),
       crowdfundedDebentures = selected.contains(InnovativeFinancialProduct.CrowdFundedDebentures),
-      ltafRedemption = selected.contains(InnovativeFinancialProduct.LongTermAssetFunds)
+      longtermAssetFundingRedemption = selected.contains(InnovativeFinancialProduct.LongTermAssetFunds)
     )
   }
 
